@@ -1,0 +1,120 @@
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { Heart, ArrowRight, ArrowLeft, Sparkles, Gift, Sun, LockKeyhole, RefreshCw, CheckCircle2 } from "lucide-react";
+import { qualities, quiz } from "../content";
+
+const goNext = (n)=>`/${n}`;
+function PageHead({eyebrow,title,sub}) { return <div className="page-head"><div className="eyebrow"><span>✿</span> {eyebrow} <span>✿</span></div><h1>{title}</h1>{sub&&<p>{sub}</p>}</div>; }
+function Nav({prev,next,nextText="Continue"}) {
+ const nav=useNavigate();
+ return <div className="page-nav">{prev&&<button className="btn btn-ghost" onClick={()=>nav(`/${prev}`)}><ArrowLeft size={16}/> Previous</button>}{next&&<button className="btn btn-primary" onClick={()=>nav(`/${next}`)}>{nextText}<ArrowRight size={16}/></button>}</div>;
+}
+function Flower({className=""}) { return <span className={`flower ${className}`}>🌻</span>; }
+
+export function Home(){
+ const nav=useNavigate();
+ return <section className="hero-page">
+   <div className="hero-copy"><div className="eyebrow"><span>✦</span> A LITTLE PLACE MADE JUST FOR YOU <span>✦</span></div>
+   <h1>Hey Mahi!<br/><em>This little world</em><br/>is just for you <span className="red-heart">♥</span></h1>
+   <p className="hero-intro">Some people are like sunshine, they make even ordinary days feel special. This little world is made just to celebrate you, Mahi.</p>
+   <div className="hero-signoff">A small gift, with a whole lot of friendship <span>🌻</span></div>
+   <button className="btn btn-primary hero-btn" onClick={()=>nav("/2")}>Enter Your Little World <ArrowRight size={17}/></button>
+   <div className="hero-caption"><span className="mini-line"/> scroll through a little happiness <span>♥</span></div></div>
+   <div className="hero-media-wrap"><div className="sunburst">✦</div><div className="hero-media-frame"><div className="frame-top">A MOMENT FOR MAHI <span>♥</span></div><video className="hero-video" src="/videos/mahi-first-page.mp4" autoPlay muted loop playsInline controls/><div className="frame-bottom"><span>our sunshine girl</span><span>🌻 🌷 🌻</span></div></div><Flower className="hero-flower flower-a"/><Flower className="hero-flower flower-b"/><span className="hero-sparkle sparkle-a">✧</span><span className="hero-sparkle sparkle-b">♥</span></div>
+ </section>;
+}
+
+export function StoryPage({second=false}){
+ return second?<section className="content-page"><PageHead eyebrow="A FEW WORDS FROM THE HEART" title="Our Friendship Story" sub="The best memories are often made of the smallest moments."/><div className="letter-card story-letter"><div className="letter-stamp">🌻</div><p className="script-line">Dear Mahi,</p><p>Every friendship has its own little story. It is made of random conversations, unexpected laughs, silly jokes, small acts of care and moments that become special without us even noticing. Not every memory needs a photograph; some stay quietly in the heart.</p><p>What makes a friendship beautiful is not that every day is perfect. It is that we can be ourselves, laugh at the most random things, share what is on our minds and still feel that the connection matters. I hope we keep collecting those simple, happy moments.</p><p>And whenever life gets busy or days feel difficult, I hope you remember that you are appreciated. Your friendship is one of those little things that can make life feel warmer.</p><h3>Our Friendship Is Special Because...</h3><p>It is built from genuine moments, kindness, laughter and the freedom to be ourselves. May there always be more stories to tell and more reasons to smile.</p><div className="letter-end">With lots of friendship <span>♥</span></div></div><Nav prev={3} next={5}/></section>
+ :<section className="content-page"><PageHead eyebrow="SOME PEOPLE JUST SHINE" title="A Special Person" sub="A little reminder of how much one friend can mean."/><div className="split-feature"><div className="feature-art"><div className="big-sun">🌻</div><div className="orbit orbit-one"/><div className="orbit orbit-two"/><span className="art-heart">♥</span></div><div className="feature-text"><h2>Some people become special without even trying.</h2><p>They do not need grand gestures or perfect words. They simply bring a little more light into ordinary days. Mahi, you are one of those people. Your presence, your way of talking and the little things that make you who you are can turn a normal moment into a happy memory.</p><p>Friendship is not about being around each other every second. It is about knowing that someone genuinely wishes good things for you. I hope you never forget how valuable you are, how much your smile matters and how deserving you are of all the beautiful things life has to offer.</p><p>Keep being your lovely self. The world needs more people who bring warmth, laughter and kindness just by being themselves.</p><div className="handwritten">You are a little sunshine, Mahi. <span>🌻</span></div></div></div><Nav prev={1} next={3}/></section>;
+}
+
+export function QualitiesPage(){
+ return <section className="content-page"><PageHead eyebrow="EIGHT LITTLE REMINDERS" title="Things I Love About You" sub="Not a ranking, just eight lovely things worth celebrating."/><div className="quality-grid">{qualities.map(([t,d],i)=><motion.article className="quality-card" key={t} initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.06}}><div className="quality-icon">{["☺","♡","✿","✧","☀","♥","❀","🌻"][i]}</div><span className="quality-number">0{i+1}</span><h3>{t}</h3><p>{d}</p></motion.article>)}</div><Nav prev={2} next={4}/></section>;
+}
+
+export function LetterPage(){
+ return <section className="content-page"><PageHead eyebrow="OPEN WHEN YOU NEED A SMILE" title="A Letter For Mahi" sub="A few words I hope you can keep close to your heart."/><article className="letter-card"><div className="letter-top"><span>FOR MAHI</span><span>🌻</span></div><p className="script-line">Dear Mahi,</p><p>I just wanted to take a moment to tell you something simple: thank you for being you. Thank you for being a friend, for sharing your time, for the little conversations and for all the moments that make friendship feel special.</p><p>I hope you always see the good things in yourself, even on days when it is difficult. Never underestimate your strength, your kindness or the difference you make to the people around you. You are capable of so much, and I hope you keep moving towards everything that makes your heart happy.</p><p>Life will not always go exactly as planned, but I hope you never stop believing in yourself. Take your time, celebrate your small wins, learn from the hard days and remember that you deserve respect, peace and genuine happiness.</p><p>Most of all, keep smiling. Not because every day is easy, but because there will always be something beautiful waiting to be noticed. I hope our friendship keeps growing through new memories, silly jokes and honest conversations.</p><p className="letter-end">Always Keep Smiling, Mahi. You Deserve All The Happiness In The World. <span>❤️🌻</span></p><div className="letter-footer">written with care · always cheering for you</div></article><Nav prev={4} next={6}/></section>;
+}
+
+export function SunshinePage(){
+ const [sent,setSent]=useState(false);
+ return <section className="content-page sunshine-page"><PageHead eyebrow="A POCKETFUL OF POSITIVITY" title="Sunshine & Happiness" sub="A sunflower always turns towards the light. I hope you do too."/><div className="sunshine-scene"><div className="sunshine-sun">☀</div><div className="sunflower-row"><span>🌻</span><span>🌻</span><span>🌻</span><span>🌻</span><span>🌻</span></div><div className="sunshine-quote">"May you always find a little light, even on cloudy days."</div></div><div className="sunshine-copy"><p>You deserve days that feel peaceful, people who are kind, dreams that excite you and little surprises that make you smile. I hope you never forget to make time for the things that bring you joy.</p><p>Whenever you feel tired, take a breath, give yourself some kindness and remember how far you have already come. One step at a time is still progress.</p></div><div className="center-action"><button className="btn btn-primary" onClick={()=>setSent(true)}><Sun size={17}/> Send Mahi Some Sunshine</button><AnimatePresence>{sent&&<motion.div className="sunshine-message" initial={{opacity:0,scale:.8}} animate={{opacity:1,scale:1}}><span>🌻</span><b>A little sunshine is on its way!</b><p>Mahi, may today bring you one more reason to smile. You deserve it. ❤️</p></motion.div>}</AnimatePresence></div><Nav prev={5} next={7}/></section>;
+}
+
+const mathQuestions = [
+ { q:"2 + 2 = ?", a:["3","4","5","6"], correct:1, tip:"2 things + 2 things = 4 things. 🌻" },
+ { q:"5 + 3 = ?", a:["7","8","9","6"], correct:1, tip:"Five plus three makes eight!" },
+ { q:"10 - 4 = ?", a:["5","6","7","8"], correct:1, tip:"Ten take away four leaves six." },
+ { q:"3 × 3 = ?", a:["6","8","9","12"], correct:2, tip:"Three groups of three make nine." },
+ { q:"12 ÷ 3 = ?", a:["3","4","5","6"], correct:1, tip:"Twelve shared into three equal groups gives four." },
+ { q:"7 + 6 = ?", a:["12","13","14","15"], correct:1, tip:"Seven plus six equals thirteen. You got this!" }
+];
+
+const shuffle = (items) => [...items].sort(() => Math.random() - 0.5);
+
+export function QuizPage({progress,setProgress}){
+ const [index,setIndex]=useState(0);
+ const [selected,setSelected]=useState(null);
+ const [score,setScore]=useState(0);
+ const [done,setDone]=useState(progress.game1);
+ const item=mathQuestions[index];
+ const answer=(i)=>{if(selected!==null)return;setSelected(i);if(i===item.correct)setScore(s=>s+1);};
+ const next=()=>{if(index===mathQuestions.length-1){setDone(true);setProgress({game1:true});}else{setIndex(i=>i+1);setSelected(null);}};
+ return <section className="content-page game-page">
+  <PageHead eyebrow="GAME 01 · THE HAPPY MATH CHALLENGE" title="Mahi's Little Math Game" sub="A few easy sums, a little brain workout, and lots of sunshine. You can do it!"/>
+  <div className="game-card">
+   <div className="game-topline"><span>🧠 MATHS & SUNSHINE</span><span>{done?"COMPLETED":`QUESTION ${index+1} / ${mathQuestions.length}`}</span></div>
+   {!done?<><div className="quiz-progress"><div style={{width:`${(index+1)/mathQuestions.length*100}%`}}/></div>
+    <div className="score-pill">⭐ Your score: {score}</div>
+    <div className="math-question">{item.q}</div>
+    <div className="answer-grid">{item.a.map((a,i)=><button key={a} className={`answer-option ${selected===i?(i===item.correct?"correct":"wrong"):""} ${selected!==null&&i===item.correct?"correct":""}`} onClick={()=>answer(i)} disabled={selected!==null}><span>{String.fromCharCode(65+i)}</span>{a}</button>)}</div>
+    {selected!==null&&<motion.div className="answer-feedback" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}}><b>{selected===item.correct?"Correct! Super smart, Mahi! 🌻":"Good try! Keep going, Mahi! 💗"}</b><p>{item.tip}</p><button className="btn btn-primary" onClick={next}>{index===mathQuestions.length-1?"See my result":"Next sum"} <ArrowRight size={16}/></button></motion.div>}
+   </>:<motion.div className="game-complete" initial={{scale:.8,opacity:0}} animate={{scale:1,opacity:1}}><div className="complete-icon">🏆</div><h2>Maths Star, Mahi!</h2><p>You finished the challenge and scored <b>{score} / {mathQuestions.length}</b>. Every little effort makes you shine!</p><button className="btn btn-primary" onClick={()=>{setProgress({game1:true});location.href="/8";}}>Unlock the Matching Game <ArrowRight size={16}/></button></motion.div>}
+  </div><div className="game-footnote"><Heart size={14} fill="currentColor"/> No pressure — just play, learn and smile.</div><Nav prev={6}/></section>;
+}
+
+const matchingEmojis = ["🌻","💗","🦋","🌷","🍓","⭐"];
+
+export function GardenGamePage({progress,setProgress}){
+ const [cards,setCards]=useState(()=>shuffle([...matchingEmojis,...matchingEmojis]).map((emoji,id)=>({id,emoji})));
+ const [flipped,setFlipped]=useState([]);
+ const [matched,setMatched]=useState(()=>progress.game2?[0,1,2,3,4,5,6,7,8,9,10,11]:[]);
+ const [moves,setMoves]=useState(0);
+ const [won,setWon]=useState(progress.game2);
+ const pick=(id)=>{
+  if(won||flipped.includes(id)||matched.includes(id)||flipped.length===2)return;
+  const next=[...flipped,id];setFlipped(next);
+  if(next.length===2){
+   setMoves(m=>m+1);
+   const first=cards.find(c=>c.id===next[0]), second=cards.find(c=>c.id===next[1]);
+   if(first.emoji===second.emoji){
+    const all=[...matched,...next];setMatched(all);setFlipped([]);
+    if(all.length===cards.length){setWon(true);setProgress({game2:true});}
+   } else {
+    window.setTimeout(()=>setFlipped([]),750);
+   }
+  }
+ };
+ const restart=()=>{setCards(shuffle([...matchingEmojis,...matchingEmojis]).map((emoji,id)=>({id,emoji})));setFlipped([]);setMatched([]);setMoves(0);setWon(false);};
+ return <section className="content-page game-page">
+  <PageHead eyebrow="GAME 02 · THE MEMORY MATCH" title="Match the Happy Pairs" sub="Flip two cards at a time and find all six matching pairs. Remember where each picture is hiding!"/>
+  <div className="game-card garden-card">
+   <div className="game-topline"><span>🧩 MAHI'S MEMORY GARDEN</span><span>{won?"ALL PAIRS FOUND":`${matched.length/2} / 6 PAIRS`}</span></div>
+   <div className="match-stats"><span>Moves: <b>{moves}</b></span><span>Pairs: <b>{matched.length/2}/6</b></span></div>
+   <div className="matching-grid">{cards.map(card=>{const shown=flipped.includes(card.id)||matched.includes(card.id);return <button key={card.id} className={`memory-card ${shown?"is-open":""} ${matched.includes(card.id)?"is-matched":""}`} onClick={()=>pick(card.id)} disabled={shown||won}><span>{shown?card.emoji:"❔"}</span><small>{shown?"":"Tap me"}</small></button>;})}</div>
+   {won?<motion.div className="game-complete" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}}><div className="complete-icon">🌻</div><h2>You found every pair!</h2><p>Brilliant memory, Mahi! You matched all six pairs in {moves} moves. Your next surprise is ready.</p><button className="btn btn-primary" onClick={()=>location.href="/9"}>Unlock Your Surprise <ArrowRight size={16}/></button></motion.div>:<div className="match-bottom"><p className="hint-text">Little tip: remember each card's place. Take your time! 💗</p><button className="btn btn-ghost" onClick={restart}><RefreshCw size={15}/> Shuffle & Restart</button></div>}
+  </div><div className="game-footnote"><LockKeyhole size={14}/> Match every pair to unlock the next surprise.</div><Nav prev={7}/></section>;
+}
+
+export function SurprisePage({progress,setProgress}){
+ const [open,setOpen]=useState(progress.surprise);
+ const reveal=()=>{setOpen(true);setProgress({surprise:true});};
+ return <section className="content-page surprise-page"><PageHead eyebrow="A LITTLE SOMETHING FOR YOU" title="A Little Happiness For You" sub="There is a tiny surprise waiting. Ready to open it?"/><div className="gift-area"><AnimatePresence mode="wait">{!open?<motion.button className="gift-box" onClick={reveal} initial={{scale:.8}} animate={{scale:1}} exit={{scale:1.3,opacity:0}}><span className="gift-bow">🎀</span><span className="gift-emoji">🎁</span><b>Open Your Surprise</b><small>tap to unwrap</small></motion.button>:<motion.div className="surprise-reveal" initial={{opacity:0,scale:.8}} animate={{opacity:1,scale:1}}><div className="reveal-flowers">🌻 💗 🌻</div><h2>Surprise, Mahi!</h2><p>I hope you always have reasons to laugh until your cheeks hurt, people who make you feel understood, and dreams that make you excited to wake up. I hope you are proud of the person you are becoming, even when the journey feels slow.</p><p>Thank you for being a friend worth celebrating. This little website may be made of pages, colours and words, but the thought behind it is simple: your friendship matters, and you deserve to be reminded of that.</p><div className="handwritten">A whole garden of good wishes for you. 🌷</div><button className="btn btn-primary" onClick={()=>location.href="/10"}>One Last Page <ArrowRight size={16}/></button></motion.div>}</AnimatePresence></div><Nav prev={8}/></section>;
+}
+
+export function FinalePage(){
+ const nav=useNavigate();
+ return <section className="finale-page"><div className="finale-sunflowers">🌻　🌻　🌻</div><div className="finale-heart">♥</div><div className="eyebrow">THE END OF THIS LITTLE JOURNEY · THE START OF MORE MEMORIES</div><h1>Thank You For<br/><em>Being You, Mahi</em> ❤️</h1><p>Friendship is one of life's quiet gifts. It lives in shared laughter, kind words, honest moments and the memories we carry long after a day has passed. I hope life gives you countless reasons to smile, courage for every new beginning and people who remind you how wonderful you are.</p><p>Keep growing, keep glowing and keep being your one-of-a-kind self. No matter how many pages this little world has, the best part is the person it was made for.</p><div className="finale-promise">May Your Life Always Bloom Like A Sunflower 🌻</div><div className="finale-video-wrap"><div className="frame-top">ONE LAST LITTLE MEMORY <span>♥</span></div><video className="finale-video" src="/videos/mahi-final-page.mp4" autoPlay muted loop playsInline controls/><div className="frame-bottom"><span>kept here just for you</span><span>🌻 ❤️ 🌻</span></div></div><button className="btn btn-light" onClick={()=>{localStorage.removeItem("mahi-journey-progress");nav("/1");window.location.reload();}}><RefreshCw size={16}/> Replay Our Little Journey</button><div className="finale-bottom">made for Mahi, with friendship & sunshine <span>♥</span></div></section>;
+}
