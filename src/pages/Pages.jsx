@@ -21,7 +21,7 @@ export function Home(){
    <div className="hero-signoff">A small gift, with a whole lot of friendship <span>🌻</span></div>
    <button className="btn btn-primary hero-btn" onClick={()=>nav("/2")}>Enter Your Little World <ArrowRight size={17}/></button>
    <div className="hero-caption"><span className="mini-line"/> scroll through a little happiness <span>♥</span></div></div>
-   <div className="hero-media-wrap"><div className="sunburst">✦</div><div className="hero-media-frame"><div className="frame-top">A MOMENT FOR MAHI <span>♥</span></div><video className="hero-video" src="/videos/mahi.mp4" autoPlay muted loop playsInline controls/><div className="frame-bottom"><span>our sunshine girl</span><span>🌻 🌷 🌻</span></div></div><Flower className="hero-flower flower-a"/><Flower className="hero-flower flower-b"/><span className="hero-sparkle sparkle-a">✧</span><span className="hero-sparkle sparkle-b">♥</span></div>
+   <div className="hero-media-wrap"><div className="sunburst">✦</div><div className="hero-media-frame"><div className="frame-top">A MOMENT FOR MAHI <span>♥</span></div><video className="hero-video" src="/videos/mahi-first-page.mp4" autoPlay muted loop playsInline controls/><div className="frame-bottom"><span>our sunshine girl</span><span>🌻 🌷 🌻</span></div></div><Flower className="hero-flower flower-a"/><Flower className="hero-flower flower-b"/><span className="hero-sparkle sparkle-a">✧</span><span className="hero-sparkle sparkle-b">♥</span></div>
  </section>;
 }
 
@@ -43,18 +43,69 @@ export function SunshinePage(){
  return <section className="content-page sunshine-page"><PageHead eyebrow="A POCKETFUL OF POSITIVITY" title="Sunshine & Happiness" sub="A sunflower always turns towards the light. I hope you do too."/><div className="sunshine-scene"><div className="sunshine-sun">☀</div><div className="sunflower-row"><span>🌻</span><span>🌻</span><span>🌻</span><span>🌻</span><span>🌻</span></div><div className="sunshine-quote">"May you always find a little light, even on cloudy days."</div></div><div className="sunshine-copy"><p>You deserve days that feel peaceful, people who are kind, dreams that excite you and little surprises that make you smile. I hope you never forget to make time for the things that bring you joy.</p><p>Whenever you feel tired, take a breath, give yourself some kindness and remember how far you have already come. One step at a time is still progress.</p></div><div className="center-action"><button className="btn btn-primary" onClick={()=>setSent(true)}><Sun size={17}/> Send Mahi Some Sunshine</button><AnimatePresence>{sent&&<motion.div className="sunshine-message" initial={{opacity:0,scale:.8}} animate={{opacity:1,scale:1}}><span>🌻</span><b>A little sunshine is on its way!</b><p>Mahi, may today bring you one more reason to smile. You deserve it. ❤️</p></motion.div>}</AnimatePresence></div><Nav prev={5} next={7}/></section>;
 }
 
+const mathQuestions = [
+ { q:"2 + 2 = ?", a:["3","4","5","6"], correct:1, tip:"2 things + 2 things = 4 things. 🌻" },
+ { q:"5 + 3 = ?", a:["7","8","9","6"], correct:1, tip:"Five plus three makes eight!" },
+ { q:"10 - 4 = ?", a:["5","6","7","8"], correct:1, tip:"Ten take away four leaves six." },
+ { q:"3 × 3 = ?", a:["6","8","9","12"], correct:2, tip:"Three groups of three make nine." },
+ { q:"12 ÷ 3 = ?", a:["3","4","5","6"], correct:1, tip:"Twelve shared into three equal groups gives four." },
+ { q:"7 + 6 = ?", a:["12","13","14","15"], correct:1, tip:"Seven plus six equals thirteen. You got this!" }
+];
+
+const shuffle = (items) => [...items].sort(() => Math.random() - 0.5);
+
 export function QuizPage({progress,setProgress}){
- const [index,setIndex]=useState(0); const [selected,setSelected]=useState(null); const [score,setScore]=useState(0); const [done,setDone]=useState(progress.game1);
- const item=quiz[index];
+ const [index,setIndex]=useState(0);
+ const [selected,setSelected]=useState(null);
+ const [score,setScore]=useState(0);
+ const [done,setDone]=useState(progress.game1);
+ const item=mathQuestions[index];
  const answer=(i)=>{if(selected!==null)return;setSelected(i);if(i===item.correct)setScore(s=>s+1);};
- const next=()=>{if(index===quiz.length-1){setDone(true);setProgress({game1:true});}else{setIndex(i=>i+1);setSelected(null);}};
- return <section className="content-page game-page"><PageHead eyebrow="GAME 01 · A FRIENDSHIP QUIZ" title="Guess the Correct Answer" sub="A little five-question challenge. Have fun, Mahi!"/><div className="game-card"><div className="game-topline"><span>🌷 FRIENDSHIP MINI QUIZ</span><span>{done?"COMPLETED":`QUESTION ${index+1} / ${quiz.length}`}</span></div>{!done?<><div className="quiz-progress"><div style={{width:`${(index+1)/quiz.length*100}%`}}/></div><div className="score-pill">Your score: {score}</div><h2>{item.q}</h2><div className="answer-grid">{item.a.map((a,i)=><button key={a} className={`answer-option ${selected===i?(i===item.correct?"correct":"wrong"):""} ${selected!==null&&i===item.correct?"correct":""}`} onClick={()=>answer(i)} disabled={selected!==null}><span>{String.fromCharCode(65+i)}</span>{a}</button>)}</div>{selected!==null&&<motion.div className="answer-feedback" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}}><b>{selected===item.correct?"Lovely! That's correct. 🌻":"Not quite, but that's okay! ❤️"}</b><p>{item.why}</p><button className="btn btn-primary" onClick={next}>{index===quiz.length-1?"See my result":"Next question"} <ArrowRight size={16}/></button></motion.div>}</>:<motion.div className="game-complete" initial={{scale:.8,opacity:0}} animate={{scale:1,opacity:1}}><div className="complete-icon">🏆</div><h2>You did it, Mahi!</h2><p>You finished the friendship quiz and scored <b>{score} / 5</b>. The real prize is having a friend like you!</p><button className="btn btn-primary" onClick={()=>{setProgress({game1:true});location.href="/8";}}>Complete & Unlock Next Game <ArrowRight size={16}/></button></motion.div>}</div><div className="game-footnote"><Heart size={14} fill="currentColor"/> No pressure, just smiles and sunshine.</div><Nav prev={6}/></section>;
+ const next=()=>{if(index===mathQuestions.length-1){setDone(true);setProgress({game1:true});}else{setIndex(i=>i+1);setSelected(null);}};
+ return <section className="content-page game-page">
+  <PageHead eyebrow="GAME 01 · THE HAPPY MATH CHALLENGE" title="Mahi's Little Math Game" sub="A few easy sums, a little brain workout, and lots of sunshine. You can do it!"/>
+  <div className="game-card">
+   <div className="game-topline"><span>🧠 MATHS & SUNSHINE</span><span>{done?"COMPLETED":`QUESTION ${index+1} / ${mathQuestions.length}`}</span></div>
+   {!done?<><div className="quiz-progress"><div style={{width:`${(index+1)/mathQuestions.length*100}%`}}/></div>
+    <div className="score-pill">⭐ Your score: {score}</div>
+    <div className="math-question">{item.q}</div>
+    <div className="answer-grid">{item.a.map((a,i)=><button key={a} className={`answer-option ${selected===i?(i===item.correct?"correct":"wrong"):""} ${selected!==null&&i===item.correct?"correct":""}`} onClick={()=>answer(i)} disabled={selected!==null}><span>{String.fromCharCode(65+i)}</span>{a}</button>)}</div>
+    {selected!==null&&<motion.div className="answer-feedback" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}}><b>{selected===item.correct?"Correct! Super smart, Mahi! 🌻":"Good try! Keep going, Mahi! 💗"}</b><p>{item.tip}</p><button className="btn btn-primary" onClick={next}>{index===mathQuestions.length-1?"See my result":"Next sum"} <ArrowRight size={16}/></button></motion.div>}
+   </>:<motion.div className="game-complete" initial={{scale:.8,opacity:0}} animate={{scale:1,opacity:1}}><div className="complete-icon">🏆</div><h2>Maths Star, Mahi!</h2><p>You finished the challenge and scored <b>{score} / {mathQuestions.length}</b>. Every little effort makes you shine!</p><button className="btn btn-primary" onClick={()=>{setProgress({game1:true});location.href="/8";}}>Unlock the Matching Game <ArrowRight size={16}/></button></motion.div>}
+  </div><div className="game-footnote"><Heart size={14} fill="currentColor"/> No pressure — just play, learn and smile.</div><Nav prev={6}/></section>;
 }
 
+const matchingEmojis = ["🌻","💗","🦋","🌷","🍓","⭐"];
+
 export function GardenGamePage({progress,setProgress}){
- const [target]=useState(()=>Math.floor(Math.random()*6)); const [picked,setPicked]=useState([]); const [won,setWon]=useState(progress.game2); const [lost,setLost]=useState(false);
- const choose=(i)=>{if(won||lost||picked.includes(i))return;const next=[...picked,i];setPicked(next);if(i===target){setWon(true);setProgress({game2:true});}else if(next.length>=3)setLost(true);};
- return <section className="content-page game-page"><PageHead eyebrow="GAME 02 · THE SUNFLOWER HUNT" title="Find the Hidden Sunflower" sub="One of these little blooms is hiding a sunflower. You have three tries!"/><div className="game-card garden-card"><div className="game-topline"><span>🌼 THE SECRET GARDEN</span><span>{won?"FOUND":`${Math.max(0,3-picked.length)} TRIES LEFT`}</span></div><p className="garden-instruction">Tap a flower pot to see what is hiding inside.</p><div className="garden-grid">{Array.from({length:6},(_,i)=><button key={i} className={`garden-pot ${picked.includes(i)?"revealed":""} ${i===target&&won?"winner":""}`} onClick={()=>choose(i)} disabled={picked.includes(i)||won||lost}><span>{picked.includes(i)?(i===target?"🌻":"🌷"):["🌸","🌺","🌼","🌷","🌹","💐"][i]}</span><small>{picked.includes(i)?(i===target?"SUNSHINE!":"A lovely flower"):"Tap to reveal"}</small></button>)}</div>{won?<motion.div className="game-complete" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}}><div className="complete-icon">🌻</div><h2>You found the sunshine!</h2><p>Well done, Mahi! The garden was hiding a little sunshine just for you.</p><button className="btn btn-primary" onClick={()=>location.href="/9"}>Unlock Your Surprise <ArrowRight size={16}/></button></motion.div>:lost?<div className="answer-feedback"><b>The sunflower was hiding in pot {target+1}! 🌻</b><p>Every flower is lovely, and so are you. You can try again if you like.</p><button className="btn btn-primary" onClick={()=>{setPicked([]);setLost(false);}}>Try the garden again <RefreshCw size={15}/></button></div>:<p className="hint-text">{picked.length===0?"Hint: look for a little sunshine.":picked.length===1?"Hint: the sunflower is still waiting in the garden.":"Hint: one last chance to find the golden bloom!"}</p>}</div><div className="game-footnote"><LockKeyhole size={14}/> Complete this game to open the next surprise.</div><Nav prev={7}/></section>;
+ const [cards,setCards]=useState(()=>shuffle([...matchingEmojis,...matchingEmojis]).map((emoji,id)=>({id,emoji})));
+ const [flipped,setFlipped]=useState([]);
+ const [matched,setMatched]=useState(()=>progress.game2?[0,1,2,3,4,5,6,7,8,9,10,11]:[]);
+ const [moves,setMoves]=useState(0);
+ const [won,setWon]=useState(progress.game2);
+ const pick=(id)=>{
+  if(won||flipped.includes(id)||matched.includes(id)||flipped.length===2)return;
+  const next=[...flipped,id];setFlipped(next);
+  if(next.length===2){
+   setMoves(m=>m+1);
+   const first=cards.find(c=>c.id===next[0]), second=cards.find(c=>c.id===next[1]);
+   if(first.emoji===second.emoji){
+    const all=[...matched,...next];setMatched(all);setFlipped([]);
+    if(all.length===cards.length){setWon(true);setProgress({game2:true});}
+   } else {
+    window.setTimeout(()=>setFlipped([]),750);
+   }
+  }
+ };
+ const restart=()=>{setCards(shuffle([...matchingEmojis,...matchingEmojis]).map((emoji,id)=>({id,emoji})));setFlipped([]);setMatched([]);setMoves(0);setWon(false);};
+ return <section className="content-page game-page">
+  <PageHead eyebrow="GAME 02 · THE MEMORY MATCH" title="Match the Happy Pairs" sub="Flip two cards at a time and find all six matching pairs. Remember where each picture is hiding!"/>
+  <div className="game-card garden-card">
+   <div className="game-topline"><span>🧩 MAHI'S MEMORY GARDEN</span><span>{won?"ALL PAIRS FOUND":`${matched.length/2} / 6 PAIRS`}</span></div>
+   <div className="match-stats"><span>Moves: <b>{moves}</b></span><span>Pairs: <b>{matched.length/2}/6</b></span></div>
+   <div className="matching-grid">{cards.map(card=>{const shown=flipped.includes(card.id)||matched.includes(card.id);return <button key={card.id} className={`memory-card ${shown?"is-open":""} ${matched.includes(card.id)?"is-matched":""}`} onClick={()=>pick(card.id)} disabled={shown||won}><span>{shown?card.emoji:"❔"}</span><small>{shown?"":"Tap me"}</small></button>;})}</div>
+   {won?<motion.div className="game-complete" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}}><div className="complete-icon">🌻</div><h2>You found every pair!</h2><p>Brilliant memory, Mahi! You matched all six pairs in {moves} moves. Your next surprise is ready.</p><button className="btn btn-primary" onClick={()=>location.href="/9"}>Unlock Your Surprise <ArrowRight size={16}/></button></motion.div>:<div className="match-bottom"><p className="hint-text">Little tip: remember each card's place. Take your time! 💗</p><button className="btn btn-ghost" onClick={restart}><RefreshCw size={15}/> Shuffle & Restart</button></div>}
+  </div><div className="game-footnote"><LockKeyhole size={14}/> Match every pair to unlock the next surprise.</div><Nav prev={7}/></section>;
 }
 
 export function SurprisePage({progress,setProgress}){
@@ -65,5 +116,5 @@ export function SurprisePage({progress,setProgress}){
 
 export function FinalePage(){
  const nav=useNavigate();
- return <section className="finale-page"><div className="finale-sunflowers">🌻　🌻　🌻</div><div className="finale-heart">♥</div><div className="eyebrow">THE END OF THIS LITTLE JOURNEY · THE START OF MORE MEMORIES</div><h1>Thank You For<br/><em>Being You, Mahi</em> ❤️</h1><p>Friendship is one of life's quiet gifts. It lives in shared laughter, kind words, honest moments and the memories we carry long after a day has passed. I hope life gives you countless reasons to smile, courage for every new beginning and people who remind you how wonderful you are.</p><p>Keep growing, keep glowing and keep being your one-of-a-kind self. No matter how many pages this little world has, the best part is the person it was made for.</p><div className="finale-promise">May Your Life Always Bloom Like A Sunflower 🌻</div><button className="btn btn-light" onClick={()=>{localStorage.removeItem("mahi-journey-progress");nav("/1");window.location.reload();}}><RefreshCw size={16}/> Replay Our Little Journey</button><div className="finale-bottom">made for Mahi, with friendship & sunshine <span>♥</span></div></section>;
+ return <section className="finale-page"><div className="finale-sunflowers">🌻　🌻　🌻</div><div className="finale-heart">♥</div><div className="eyebrow">THE END OF THIS LITTLE JOURNEY · THE START OF MORE MEMORIES</div><h1>Thank You For<br/><em>Being You, Mahi</em> ❤️</h1><p>Friendship is one of life's quiet gifts. It lives in shared laughter, kind words, honest moments and the memories we carry long after a day has passed. I hope life gives you countless reasons to smile, courage for every new beginning and people who remind you how wonderful you are.</p><p>Keep growing, keep glowing and keep being your one-of-a-kind self. No matter how many pages this little world has, the best part is the person it was made for.</p><div className="finale-promise">May Your Life Always Bloom Like A Sunflower 🌻</div><div className="finale-video-wrap"><div className="frame-top">ONE LAST LITTLE MEMORY <span>♥</span></div><video className="finale-video" src="/videos/mahi-final-page.mp4" autoPlay muted loop playsInline controls/><div className="frame-bottom"><span>kept here just for you</span><span>🌻 ❤️ 🌻</span></div></div><button className="btn btn-light" onClick={()=>{localStorage.removeItem("mahi-journey-progress");nav("/1");window.location.reload();}}><RefreshCw size={16}/> Replay Our Little Journey</button><div className="finale-bottom">made for Mahi, with friendship & sunshine <span>♥</span></div></section>;
 }
