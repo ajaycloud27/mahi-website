@@ -41,3 +41,32 @@
 .finale-video-wrap .frame-top,.finale-video-wrap .frame-bottom{color:#b36b7e}
 .finale-page{position:relative}
 @media(prefers-reduced-motion:reduce){.page-transition-card{will-change:auto}}
+
+
+/* Restored interactive friendship mini-games */
+.bloom-card,.mini-game{max-width:900px;margin:28px auto;background:#fff;border:1px solid #f0d9df;border-radius:22px;padding:24px;box-shadow:0 12px 35px #8b24400d}
+.bloom-card{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;background:linear-gradient(135deg,#fff8ee,#fff0f3)}
+.bloom-kicker{font-size:9px;letter-spacing:.16em;color:#b45c73;font-weight:700}
+.bloom-copy h2,.mini-heading h3{font-family:'Playfair Display';color:#84213f}
+.bloom-copy p,.mini-heading p{font-size:12px;line-height:1.7;color:#8b6a73}
+.bloom-button,.mini-start{border:0;border-radius:24px;background:#a51e45;color:white;padding:11px 17px;font-size:11px;font-weight:700}
+.bloom-scene{min-height:220px;border-radius:18px;background:linear-gradient(#fff0d9,#f8dce3);position:relative;display:grid;place-items:center;overflow:hidden}
+.bloom-tree{font-size:42px;text-align:center;transform-origin:bottom}
+.tree-trunk{display:block;font-size:65px;color:#93613c}.tree-crown{display:block;margin-bottom:-12px}.tree-crown-two{font-size:32px}
+.bloom-ground{position:absolute;bottom:35px;width:80%;height:2px;background:#c98c8d}
+.bloom-caption{position:absolute;bottom:10px;font-size:10px;color:#986a78}
+.bloom-petal{position:absolute;top:20%;font-size:17px}
+.mini-heading{display:flex;align-items:center;gap:14px;margin-bottom:16px}.mini-heading>span{font-size:32px}.mini-heading h3{margin:0 0 4px;font-size:19px}.mini-heading p{margin:0}
+.mini-riddle{text-align:center;font-size:46px;margin:14px}
+.mini-options,.mini-rps{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+.mini-options button,.mini-rps button{border:1px solid #efd8df;background:#fff8f5;border-radius:13px;padding:11px 15px;color:#8b4059}
+.mini-options button.picked{background:#f7e1e7;border-color:#c56d86}
+.mini-feedback,.mini-score{text-align:center;color:#956b78;font-size:11px}
+.mini-feedback button{border:0;background:transparent;color:#a51e45;font-weight:700}
+.mini-rps button{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:85px}.mini-rps span{font-size:27px}
+.reaction-mini{display:block;width:100%;padding:22px;border:0;border-radius:14px;background:#f7e3e8;color:#8b2343;font-weight:700}
+.reaction-mini.go{background:#b8edc6;color:#145d2c}.reaction-mini.waiting{background:#f8e9ad}
+.mole-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:12px auto}
+.mole-mini-grid button,.mini-ttt button{border:1px solid #efd8df;border-radius:12px;background:#fff5f3;min-height:58px;font-size:25px}
+.mini-ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:230px;margin:12px auto}.mini-ttt button{font-size:25px}
+@media(max-width:650px){.bloom-card{grid-template-columns:1fr;padding:18px}.mini-game{padding:18px}}
