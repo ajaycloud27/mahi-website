@@ -53,7 +53,7 @@ function Shell({ children, progress, setProgress }) {
 
 function App() {
   const [progress, setProgressState] = useState(readProgress);
-  const setProgress = (patch) => setProgressState(old => { const next={...old,...patch}; localStorage.setItem(KEY,JSON.stringify(next)); return next; });
+  const setProgress = (patch) => { const next = { ...readProgress(), ...patch }; localStorage.setItem(KEY, JSON.stringify(next)); setProgressState(next); };
   const shared = {progress,setProgress};
   return <Shell {...shared}><Routes>
     <Route path="/" element={<Navigate to="/1" replace/>}/>
