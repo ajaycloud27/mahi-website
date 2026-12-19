@@ -34,20 +34,10 @@ function Shell({ children, progress, setProgress }) {
           {pages.map(p=><button key={p.n} className={`page-dot ${page===p.n?"active":""} ${!unlocked(p.n)?"locked":""}`} title={p.title} onClick={()=>go(p.n)}>{unlocked(p.n)?p.n:<LockKeyhole size={11}/>}</button>)}
         </nav>
       </div>
-      <div className="page-transition-stage"><AnimatePresence mode="wait">
-        <motion.div key={location.pathname}
-          initial={{opacity:0,scale:.78,y:34,rotateX:9,filter:"blur(8px)"}}
-          animate={{opacity:1,scale:1,y:0,rotateX:0,filter:"blur(0px)"}}
-          exit={{opacity:0,scale:1.12,y:-24,rotateX:-7,filter:"blur(7px)"}}
-          transition={{duration:.58,ease:[0.22,1,0.36,1]}}
-          className="page-transition-card">{children}</motion.div>
-      </AnimatePresence></div>
+      <AnimatePresence mode="wait"><motion.div key={location.pathname} initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-10}} transition={{duration:.35}}>{children}</motion.div></AnimatePresence>
     </main>
     <footer className="footer">A little sunshine, a lot of friendship <span>🌻</span></footer>
-    <div className="floating-deco" aria-hidden="true">
-      <span>♥</span><span>🌻</span><span>✿</span><span>🌻</span>
-      <span>♥</span><span>🌻</span><span>✿</span><span>🌻</span>
-    </div>
+    <div className="floating-deco" aria-hidden="true"><span>♥</span><span>✿</span><span>♥</span><span>🌻</span></div>
   </div>;
 }
 
