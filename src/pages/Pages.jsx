@@ -23,27 +23,41 @@ function HeroVideo(){
  const ref=useRef(null); const [muted,setMuted]=useState(true);
  const toggle=()=>{const v=ref.current; if(!v)return; v.muted=!v.muted; setMuted(v.muted); if(!v.muted) v.play().catch(()=>{});};
  return <div className="hero-media-frame"><div className="frame-top">A MOMENT FOR MAHI <span>♥</span></div>
-  <div className="video-holder"><video ref={ref} className="mahi-hero-video" src="/videos/mahi.mp4" autoPlay muted loop playsInline preload="metadata">Your browser does not support video playback.</video>
+  <div className="video-holder"><video ref={ref} className="mahi-hero-video" src="/videos/mahi-first-page.mp4" autoPlay muted loop playsInline preload="metadata">Your browser does not support video playback.</video>
   <button className="video-sound" onClick={toggle}>{muted?"🔇 Tap for sound":"🔊 Sound on"}</button></div>
   <div className="frame-bottom"><span>our sunshine girl</span><span>🌻 🌷 🌻</span></div></div>;
 }
 
+const heroQuotes=["Good friends are like sunflowers — they make every day brighter 🌻","A friend is someone who celebrates your small wins 🎉","Some people just feel like home. Mahi is one of them 🏡","Laughs, secrets and silly jokes — that's friendship 😄","Thank you for being you, Mahi 💛"];
+function QuoteRotator(){
+ const [i,setI]=useState(0);
+ React.useEffect(()=>{const t=setInterval(()=>setI(v=>(v+1)%heroQuotes.length),3200);return()=>clearInterval(t);},[]);
+ return <div className="quote-rotator"><AnimatePresence mode="wait"><motion.span key={i} initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-10}} transition={{duration:.4}}>{heroQuotes[i]}</motion.span></AnimatePresence></div>;
+}
+function SunshineCatcher(){
+ const spots=[[4,10],[26,0],[48,14],[70,2],[88,12]];
+ const [caught,setCaught]=useState([]);
+ const done=caught.length===spots.length;
+ return <div className="catcher"><div className="catcher-title">Catch the sunshine ☀️ <b>{caught.length}/{spots.length}</b></div>
+  <div className="catcher-field">{spots.map(([x,y],i)=><motion.button key={i} aria-label="Catch sunflower" className={`catch-flower ${caught.includes(i)?"caught":""}`} style={{left:`${x}%`,top:y}} animate={caught.includes(i)?{scale:1.5,opacity:.25,rotate:180}:{y:[0,-8,0]}} transition={caught.includes(i)?{duration:.4}:{duration:2.2+i*.3,repeat:Infinity}} onClick={()=>setCaught(c=>c.includes(i)?c:[...c,i])}>{caught.includes(i)?"💛":"🌻"}</motion.button>)}</div>
+  {done&&<><Celebrate key="sun"/><motion.p className="catcher-done" initial={{opacity:0,scale:.8}} animate={{opacity:1,scale:1}}>You collected all the sunshine, Mahi! 🌻 <button onClick={()=>setCaught([])}>again</button></motion.p></>}</div>;
+}
 export function Home(){
  const nav=useNavigate();
  return <><section className="hero-page">
    <div className="hero-copy"><div className="hero-title">🌻 A Little World of Mahi</div><div className="eyebrow"><span>✦</span> A LITTLE PLACE MADE JUST FOR YOU <span>✦</span></div>
    <h1>Hey Mahi!<br/><em>This little world</em><br/>is just for you <span className="red-heart">♥</span></h1>
    <p className="hero-intro">Some people are like sunshine, they make even ordinary days feel special. This little world is made just to celebrate you, Mahi.</p>
-   <div className="hero-signoff">A small gift, with a whole lot of friendship <span>🌻</span></div>
+   <QuoteRotator/><div className="hero-signoff">A small gift, with a whole lot of friendship <span>🌻</span></div>
    <button className="btn btn-primary hero-btn" onClick={()=>nav("/2")}>Enter Your Little World <ArrowRight size={17}/></button>
-   <div className="hero-caption"><span className="mini-line"/> scroll through a little happiness <span>♥</span></div></div>
+   <SunshineCatcher/><div className="hero-caption"><span className="mini-line"/> scroll through a little happiness <span>♥</span></div></div>
    <div className="hero-media-wrap portrait"><div className="sunburst">✦</div><HeroVideo/><Flower className="hero-flower flower-a"/><Flower className="hero-flower flower-b"/><span className="hero-sparkle sparkle-a">✧</span><span className="hero-sparkle sparkle-b">♥</span></div>
  </section><BloomingFriendship/></>;
 }
 
 export function StoryPage({second=false}){
  return second?<section className="content-page"><PageHead eyebrow="A FEW WORDS FROM THE HEART" title="Our Friendship Story" sub="The best memories are often made of the smallest moments."/><LetterEnvelope><div className="letter-card story-letter"><div className="letter-stamp">🌻</div><p className="script-line">Dear Mahi,</p><p>Every friendship has its own little story. It is made of random conversations, unexpected laughs, silly jokes, small acts of care and moments that become special without us even noticing. Not every memory needs a photograph; some stay quietly in the heart.</p><p>What makes a friendship beautiful is not that every day is perfect. It is that we can be ourselves, laugh at the most random things, share what is on our minds and still feel that the connection matters. I hope we keep collecting those simple, happy moments.</p><p>And whenever life gets busy or days feel difficult, I hope you remember that you are appreciated. Your friendship is one of those little things that can make life feel warmer.</p><h3>Our Friendship Is Special Because...</h3><p>It is built from genuine moments, kindness, laughter and the freedom to be ourselves. May there always be more stories to tell and more reasons to smile.</p><div className="letter-end">With lots of friendship <span>♥</span></div></div></LetterEnvelope><Nav prev={3} next={5}/></section>
- :<section className="content-page"><PageHead eyebrow="SOME PEOPLE JUST SHINE" title="A Special Person" sub="A little reminder of how much one friend can mean."/><div className="split-feature"><div className="feature-art"><div className="big-sun">🌻</div><div className="orbit orbit-one"/><div className="orbit orbit-two"/><span className="art-heart">♥</span></div><div className="feature-text"><h2>Some people become special without even trying.</h2><p>They do not need grand gestures or perfect words. They simply bring a little more light into ordinary days. Mahi, you are one of those people. Your presence, your way of talking and the little things that make you who you are can turn a normal moment into a happy memory.</p><p>Friendship is not about being around each other every second. It is about knowing that someone genuinely wishes good things for you. I hope you never forget how valuable you are, how much your smile matters and how deserving you are of all the beautiful things life has to offer.</p><p>Keep being your lovely self. The world needs more people who bring warmth, laughter and kindness just by being themselves.</p><div className="handwritten">You are a little sunshine, Mahi. <span>🌻</span></div></div></div><div className="memory-clip"><video src="/videos/mahi-first-page.mp4" controls muted loop playsInline preload="metadata"/><span>Another little memory 🌻</span></div><Nav prev={1} next={3}/></section>;
+ :<section className="content-page"><PageHead eyebrow="SOME PEOPLE JUST SHINE" title="A Special Person" sub="A little reminder of how much one friend can mean."/><div className="split-feature"><div className="feature-art"><div className="big-sun">🌻</div><div className="orbit orbit-one"/><div className="orbit orbit-two"/><span className="art-heart">♥</span></div><div className="feature-text"><h2>Some people become special without even trying.</h2><p>They do not need grand gestures or perfect words. They simply bring a little more light into ordinary days. Mahi, you are one of those people. Your presence, your way of talking and the little things that make you who you are can turn a normal moment into a happy memory.</p><p>Friendship is not about being around each other every second. It is about knowing that someone genuinely wishes good things for you. I hope you never forget how valuable you are, how much your smile matters and how deserving you are of all the beautiful things life has to offer.</p><p>Keep being your lovely self. The world needs more people who bring warmth, laughter and kindness just by being themselves.</p><div className="handwritten">You are a little sunshine, Mahi. <span>🌻</span></div></div></div><Nav prev={1} next={3}/></section>;
 }
 
 export function QualitiesPage(){

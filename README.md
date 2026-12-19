@@ -19,7 +19,7 @@ npm run preview
 ```
 
 ## Video
-Mahi's uploaded video is `public/videos/mahi.mp4` and is shown on page 1. `mahi-first-page.mp4` (page 2) and `mahi-final-page.mp4` (page 10) are kept.
+`mahi-first-page.mp4` is the page 1 video and `mahi-final-page.mp4` (page 10) are kept.
 A soft built-in lullaby (synthesised in the browser, no mp3 needed) plays when you press Unmute. It is off by default.
 
 ## Progress

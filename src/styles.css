@@ -73,15 +73,15 @@
 
 /* ===== Hero video (page 1) ===== */
 .hero-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--red);letter-spacing:.04em;margin-bottom:10px}
-.hero-media-wrap.portrait{max-width:340px}
+.hero-media-wrap.portrait{max-width:400px}
 .video-holder{position:relative}
-.mahi-hero-video{width:100%;max-width:520px;aspect-ratio:9/16;max-height:72vh;object-fit:cover;display:block;margin:0 auto;border-radius:24px;box-shadow:0 15px 45px rgba(120,40,70,.18);border:4px solid rgba(255,255,255,.85);background:#f5e5e7}
+.mahi-hero-video{width:100%;max-width:520px;aspect-ratio:4/5;object-fit:cover;display:block;margin:0 auto;border-radius:24px;box-shadow:0 15px 45px rgba(120,40,70,.18);border:4px solid rgba(255,255,255,.85);background:#f5e5e7}
 .video-sound{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);border:0;border-radius:20px;background:rgba(255,255,255,.88);color:var(--deep);font-size:11px;font-weight:700;padding:7px 13px;box-shadow:0 4px 14px #0003}
 .memory-clip{max-width:260px;margin:34px auto 0;text-align:center;background:#fff;padding:10px;border:1px solid #f0d2d9;border-radius:20px;box-shadow:0 14px 35px #76213a18;transform:rotate(-1.2deg)}
 .memory-clip video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:13px;display:block}
 .memory-clip span{display:block;font-family:'Playfair Display';font-style:italic;color:#a54d68;font-size:13px;padding:9px 0 3px}
-@media(max-width:800px){.hero-media-wrap.portrait{max-width:300px}}
-@media(max-width:520px){.hero-media-wrap.portrait{max-width:270px}.mahi-hero-video{border-radius:18px}}
+@media(max-width:800px){.hero-media-wrap.portrait{max-width:340px}}
+@media(max-width:520px){.hero-media-wrap.portrait{max-width:300px}.mahi-hero-video{border-radius:18px}}
 
 /* ===== Falling petals + celebration ===== */
 .petal-rain{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -103,3 +103,14 @@
 .quality-card.kept .quality-number{color:var(--red);font-weight:700}
 @media(max-width:520px){.envelope{padding:28px 30px}.video-sound{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.petal-rain span{animation:none}}
+
+/* ===== Page 1 creativity ===== */
+.hero-title{background:linear-gradient(90deg,#a51e45,#e9aa37,#a51e45);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;font-size:18px}
+@keyframes shine{to{background-position:200% center}}
+.quote-rotator{min-height:44px;margin:14px 0 4px;font-family:'Playfair Display',serif;font-style:italic;color:#a54d68;font-size:15px;max-width:490px}
+.catcher{margin:6px 0 18px;max-width:420px}
+.catcher-title{font-size:11px;letter-spacing:.08em;color:#a36d7c;font-weight:700;margin-bottom:4px}.catcher-title b{color:var(--red)}
+.catcher-field{position:relative;height:62px;background:linear-gradient(#fff6e6,#fde8ee);border-radius:16px;border:1px dashed #efc3cf}
+.catch-flower{position:absolute;border:0;background:none;font-size:30px;padding:2px;line-height:1}
+.catcher-done{font-size:12px;color:#8b2343;margin:8px 0 0}.catcher-done button{border:0;background:none;color:var(--red);font-weight:700;text-decoration:underline}
+@media(max-width:800px){.catcher,.quote-rotator{margin-left:auto;margin-right:auto}}
