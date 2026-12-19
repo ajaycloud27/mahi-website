@@ -70,3 +70,36 @@
 .mole-mini-grid button,.mini-ttt button{border:1px solid #efd8df;border-radius:12px;background:#fff5f3;min-height:58px;font-size:25px}
 .mini-ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:230px;margin:12px auto}.mini-ttt button{font-size:25px}
 @media(max-width:650px){.bloom-card{grid-template-columns:1fr;padding:18px}.mini-game{padding:18px}}
+
+/* ===== Hero video (page 1) ===== */
+.hero-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--red);letter-spacing:.04em;margin-bottom:10px}
+.hero-media-wrap.portrait{max-width:340px}
+.video-holder{position:relative}
+.mahi-hero-video{width:100%;max-width:520px;aspect-ratio:9/16;max-height:72vh;object-fit:cover;display:block;margin:0 auto;border-radius:24px;box-shadow:0 15px 45px rgba(120,40,70,.18);border:4px solid rgba(255,255,255,.85);background:#f5e5e7}
+.video-sound{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);border:0;border-radius:20px;background:rgba(255,255,255,.88);color:var(--deep);font-size:11px;font-weight:700;padding:7px 13px;box-shadow:0 4px 14px #0003}
+.memory-clip{max-width:260px;margin:34px auto 0;text-align:center;background:#fff;padding:10px;border:1px solid #f0d2d9;border-radius:20px;box-shadow:0 14px 35px #76213a18;transform:rotate(-1.2deg)}
+.memory-clip video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:13px;display:block}
+.memory-clip span{display:block;font-family:'Playfair Display';font-style:italic;color:#a54d68;font-size:13px;padding:9px 0 3px}
+@media(max-width:800px){.hero-media-wrap.portrait{max-width:300px}}
+@media(max-width:520px){.hero-media-wrap.portrait{max-width:270px}.mahi-hero-video{border-radius:18px}}
+
+/* ===== Falling petals + celebration ===== */
+.petal-rain{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.petal-rain span{position:absolute;top:-40px;opacity:.55;animation:petal-fall linear infinite;will-change:transform}
+@keyframes petal-fall{0%{transform:translate3d(0,-5vh,0) rotate(0)}25%{transform:translate3d(24px,28vh,0) rotate(90deg)}50%{transform:translate3d(-20px,55vh,0) rotate(200deg)}75%{transform:translate3d(18px,82vh,0) rotate(290deg)}100%{transform:translate3d(-8px,112vh,0) rotate(380deg)}}
+.celebrate{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.celebrate-bit{position:absolute;left:50%;top:62%}
+.restart-link{display:block;margin:10px auto 0;border:0;background:none;color:#a36d7c;font-size:11px;letter-spacing:.06em;text-decoration:underline}
+
+/* ===== Letter envelope, memory jar ===== */
+.envelope{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px auto;border:1px dashed #e3aab8;background:linear-gradient(145deg,#fff4ec,#fde4ea);border-radius:24px;padding:36px 54px;color:#922143;box-shadow:0 16px 40px #8b24401a}
+.env-icon{font-size:84px;animation:bob 3s ease-in-out infinite}
+.envelope b{font-family:'Playfair Display';font-size:20px}
+.envelope small{color:#b27d89}
+.memory-jar{text-align:center;font-size:12px;color:#94717a;margin:-14px 0 18px}.memory-jar b{color:var(--red)}.memory-jar span{margin-left:8px;color:#b8861f}
+.quality-card{cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.quality-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #8d354018}
+.quality-card.kept{border-color:#e08aa0;background:linear-gradient(145deg,#fff1f4,#fff8e8)}
+.quality-card.kept .quality-number{color:var(--red);font-weight:700}
+@media(max-width:520px){.envelope{padding:28px 30px}.video-sound{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.petal-rain span{animation:none}}
