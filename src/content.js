@@ -1,7 +1,8 @@
 export const pages = [
   {n:1,title:"Welcome"},{n:2,title:"A Special Person"},{n:3,title:"Things I Love About You"},
   {n:4,title:"Our Friendship Story"},{n:5,title:"A Letter For Mahi"},{n:6,title:"Sunshine & Happiness"},
-  {n:7,title:"Friendship Challenge"},{n:8,title:"Hidden Sunflower"},{n:9,title:"A Little Surprise"},{n:10,title:"Forever A Friend"}
+  {n:7,title:"Friendship Challenge"},{n:8,title:"Hidden Sunflower"},{n:9,title:"A Little Surprise"},
+  {n:10,title:"Sunflower Shower"},{n:11,title:"The Word Tower"},{n:12,title:"Flower Echo"},{n:13,title:"Night Sky Stars"},{n:14,title:"Wheel of Wishes"},{n:15,title:"Forever A Friend"}
 ];
 export const qualities = [
  ["Your Beautiful Smile","Your smile has a lovely way of making an ordinary moment feel brighter. I hope you always have a thousand reasons to wear it."],

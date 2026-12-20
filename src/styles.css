@@ -114,3 +114,73 @@
 .catch-flower{position:absolute;border:0;background:none;font-size:30px;padding:2px;line-height:1}
 .catcher-done{font-size:12px;color:#8b2343;margin:8px 0 0}.catcher-done button{border:0;background:none;color:var(--red);font-weight:700;text-decoration:underline}
 @media(max-width:800px){.catcher,.quote-rotator{margin-left:auto;margin-right:auto}}
+
+/* ===== GATE TRANSITION (doors close, then swing open on every page) ===== */
+.gate{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.gate-door{position:absolute;top:0;bottom:0;width:50.6%;display:flex;align-items:center;background:
+ radial-gradient(circle at 50% 28%,#ffffff1f 0 18%,transparent 19%),
+ repeating-linear-gradient(90deg,#00000000 0 46px,#0000001a 46px 48px),
+ linear-gradient(180deg,#9a2147,#5d1029);box-shadow:inset 0 0 60px #00000055}
+.gate-left{left:0;justify-content:flex-end;border-right:4px solid #e9aa37}
+.gate-right{right:0;justify-content:flex-start;border-left:4px solid #e9aa37}
+.gate-vine{position:absolute;top:10%;font-size:clamp(28px,6vw,54px);writing-mode:vertical-rl;letter-spacing:10px;opacity:.9}
+.gate-left .gate-vine{left:12%}.gate-right .gate-vine{right:12%}
+.gate-knob{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff2b8,#e9aa37 60%,#a56d10);box-shadow:0 2px 8px #0008;margin:0 16px}
+.gate-badge{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;text-shadow:0 3px 18px #000a;pointer-events:none;padding:0 24px}
+.gate-badge small{display:block;letter-spacing:.35em;font-size:12px;color:#ffe08a;font-weight:700}
+.gate-badge b{display:block;font-family:'Playfair Display',serif;font-size:clamp(30px,7vw,58px);line-height:1.1;margin:8px 0}
+.gate-badge span{font-size:44px;display:block}
+@media(prefers-reduced-motion:reduce){.gate{display:none}}
+
+/* ===== page dots (15 pages) ===== */
+.page-dots{flex-wrap:wrap;gap:6px}
+
+/* ===== shared game bits ===== */
+.world-card{max-width:620px}
+.gate-cta{margin-top:18px}
+.next-gate{animation:pulse-btn 1.6s ease-in-out infinite}
+@keyframes pulse-btn{50%{transform:scale(1.05);box-shadow:0 10px 28px #a51e4555}}
+.flash-text{color:#c0392b;font-weight:700;min-width:70px}
+.simon-msg{text-align:center;color:#8b6a73;font-size:12px;margin:0 0 12px}
+
+/* Page 10 · Sunflower Shower */
+.rain-field{position:relative;height:340px;overflow:hidden;border-radius:18px;background:linear-gradient(#bfe6ff,#fff6d8 68%,#cdeab0);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.rain-item{position:absolute;top:-44px;border:0;background:none;font-size:38px;line-height:1;padding:4px;animation:rain-drop linear forwards;-webkit-tap-highlight-color:transparent}
+@keyframes rain-drop{from{top:-44px;transform:rotate(-12deg)}to{top:100%;transform:rotate(14deg)}}
+.rain-overlay{position:absolute;inset:0;background:#fff8f0e6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;gap:6px}
+.rain-overlay h2{font-family:'Playfair Display';color:#76203c;margin:0}.rain-overlay p{font-size:12px;color:#886872;margin:2px 0 10px}
+
+/* Page 11 · Word Tower */
+.tower-bar{height:8px;background:#f4e5e8;border-radius:8px;overflow:hidden;margin:6px 0 14px}.tower-bar div{height:100%;background:linear-gradient(90deg,#e9aa37,#a51e45);transition:width .5s}
+.word-round{text-align:center}.word-emoji{font-size:58px;animation:bob 3s ease-in-out infinite}.word-hint{font-size:12px;color:#8b6a73;font-style:italic;margin:2px 0 14px}
+.word-slots{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.word-slot{width:38px;height:46px;border:2px dashed #e5b8c4;border-radius:10px;background:#fff9f6;font-size:20px;font-weight:700;color:#8b2343;padding:0}
+.word-slot.filled{border-style:solid;background:#fff0f3}.word-slots.ok .word-slot{background:#e6f7e9;border-color:#6bb783;color:#17612f}.word-slots.bad .word-slot{background:#ffeaea;border-color:#e08090}
+.word-bank{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.word-tile{width:44px;height:48px;border:0;border-radius:12px;background:linear-gradient(145deg,#ffd77a,#f5a93a);box-shadow:0 4px 0 #c98818;font-size:21px;font-weight:700;color:#5a3300;padding:0}
+.word-tile:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #c98818}.word-tile:disabled{opacity:.18;box-shadow:none}
+.word-ok{font-family:'Playfair Display';color:#17612f;font-size:20px;margin:12px 0 0}
+
+/* Page 12 · Flower Echo */
+.simon-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:300px;margin:0 auto 16px}
+.simon-pad{aspect-ratio:1;border:0;border-radius:26px;font-size:52px;opacity:.55;transition:transform .15s,opacity .15s,box-shadow .15s;padding:0}
+.simon-pad:disabled{cursor:default}
+.p0{background:linear-gradient(145deg,#ffe58a,#f5b73a)}.p1{background:linear-gradient(145deg,#ffc2d4,#ec6f95)}.p2{background:linear-gradient(145deg,#f6d3ff,#b97be0)}.p3{background:linear-gradient(145deg,#ffd9a8,#f08a3b)}
+.simon-pad.lit{opacity:1;transform:scale(1.1);box-shadow:0 0 34px 8px #ffe9a8}
+.simon-pad:not(:disabled){opacity:.9}.simon-pad:not(:disabled):active{transform:scale(.94)}
+
+/* Page 13 · Night Sky */
+.sky-wrap{border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 20%,#34346b,#14143a 75%);padding:6px}
+.sky-svg{display:block;width:100%;max-width:440px;margin:auto}
+.twinkle{animation:twinkle 2.4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.2}}
+.hint-ring{animation:ring 1s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes ring{from{opacity:1;transform:scale(.7)}to{opacity:0;transform:scale(1.4)}}
+
+/* Page 14 · Wheel */
+.wheel-wrap{position:relative;width:min(280px,78vw);margin:12px auto 14px}
+.wheel-pointer{position:absolute;left:50%;top:-16px;transform:translateX(-50%);z-index:3;color:#a51e45;font-size:30px;filter:drop-shadow(0 2px 2px #0003)}
+.wheel{position:relative;aspect-ratio:1;border-radius:50%;border:7px solid #e9aa37;box-shadow:0 14px 34px #8b244030;background:conic-gradient(#ffd9e2 0 45deg,#fff0c9 45deg 90deg,#ffd9e2 90deg 135deg,#fff0c9 135deg 180deg,#ffd9e2 180deg 225deg,#fff0c9 225deg 270deg,#ffd9e2 270deg 315deg,#fff0c9 315deg 360deg)}
+.wheel-label{position:absolute;inset:0;display:flex;justify-content:center}.wheel-label span{margin-top:12%;font-size:clamp(22px,6vw,30px)}
+.wheel-hub{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;border:4px solid #e9aa37;display:grid;place-items:center;font-size:26px}
+.wish-card{max-width:340px;margin:16px auto 0;text-align:center;background:#fff9f1;border:1px solid #f0d9df;border-radius:18px;padding:14px 18px;box-shadow:0 10px 26px #9a234018}
+.wish-card span{font-size:38px;display:block}.wish-card b{font-family:'Playfair Display';color:#9a2348}.wish-card p{font-size:13px;color:#7a5560;margin:6px 0 0;line-height:1.6}
+@media(max-width:520px){.rain-field{height:300px}.word-slot{width:32px;height:42px}.word-tile{width:40px}}

@@ -27,3 +27,6 @@ Game completion is saved in localStorage. Page 8 unlocks after passing page 7 (4
 
 ## Routing
 The site uses HashRouter (URLs look like `/#/8`) so refreshing any page works on Render static hosting without rewrite rules. Use the footer link "Restart journey" to clear saved progress.
+
+## Journey (15 pages)
+Pages 1-9 are the original journey. Pages 10-14 are new game gates (Sunflower Shower, Word Tower, Flower Echo, Night Sky Stars, Wheel of Wishes), and page 15 is the final friendship page. Every page change plays a gate-opening animation. Each game unlocks the next page.

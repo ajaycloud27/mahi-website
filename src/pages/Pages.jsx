@@ -7,8 +7,8 @@ import { BloomingFriendship, FriendshipMiniGame } from "./FriendshipExtras";
 import { Celebrate } from "../extras/Celebrate";
 
 const goNext = (n)=>`/${n}`;
-function PageHead({eyebrow,title,sub}) { return <div className="page-head"><div className="eyebrow"><span>✿</span> {eyebrow} <span>✿</span></div><h1>{title}</h1>{sub&&<p>{sub}</p>}</div>; }
-function Nav({prev,next,nextText="Continue"}) {
+export function PageHead({eyebrow,title,sub}) { return <div className="page-head"><div className="eyebrow"><span>✿</span> {eyebrow} <span>✿</span></div><h1>{title}</h1>{sub&&<p>{sub}</p>}</div>; }
+export function Nav({prev,next,nextText="Continue"}) {
  const nav=useNavigate();
  return <div className="page-nav">{prev&&<button className="btn btn-ghost" onClick={()=>nav(`/${prev}`)}><ArrowLeft size={16}/> Previous</button>}{next&&<button className="btn btn-primary" onClick={()=>nav(`/${next}`)}>{nextText}<ArrowRight size={16}/></button>}</div>;
 }
@@ -164,7 +164,7 @@ export function SurprisePage({progress,setProgress}){
  return <section className="content-page surprise-page"><PageHead eyebrow="A LITTLE SOMETHING FOR YOU" title="A Little Happiness For You" sub="There is a tiny surprise waiting. Ready to open it?"/>
  <div className="gift-area"><AnimatePresence mode="wait">{!open
   ?<motion.button key="gift" className="gift-box" onClick={reveal} initial={{scale:.8}} animate={{scale:1}} exit={{scale:1.4,opacity:0,rotate:8}}><span className="gift-bow">🎀</span><span className="gift-emoji">🎁</span><b>Open Your Surprise</b><small>tap to unwrap</small></motion.button>
-  :<motion.div key="reveal" className="surprise-reveal" initial={{opacity:0,scale:.8}} animate={{opacity:1,scale:1}}>{fresh&&<Celebrate key="gift"/>}<div className="reveal-flowers">🌻 💗 🌻</div><h2>Surprise, Mahi!</h2><p>I hope you always have reasons to laugh until your cheeks hurt, people who make you feel understood, and dreams that make you excited to wake up. I hope you are proud of the person you are becoming, even when the journey feels slow.</p><p>Thank you for being a friend worth celebrating. This little website may be made of pages, colours and words, but the thought behind it is simple: your friendship matters, and you deserve to be reminded of that.</p><div className="handwritten">A whole garden of good wishes for you. 🌷</div><button className="btn btn-primary" onClick={()=>nav("/10")}>One Last Page <ArrowRight size={16}/></button></motion.div>}</AnimatePresence></div>
+  :<motion.div key="reveal" className="surprise-reveal" initial={{opacity:0,scale:.8}} animate={{opacity:1,scale:1}}>{fresh&&<Celebrate key="gift"/>}<div className="reveal-flowers">🌻 💗 🌻</div><h2>Surprise, Mahi!</h2><p>I hope you always have reasons to laugh until your cheeks hurt, people who make you feel understood, and dreams that make you excited to wake up. I hope you are proud of the person you are becoming, even when the journey feels slow.</p><p>Thank you for being a friend worth celebrating. This little website may be made of pages, colours and words, but the thought behind it is simple: your friendship matters, and you deserve to be reminded of that.</p><div className="handwritten">A whole garden of good wishes for you. 🌷</div><button className="btn btn-primary" onClick={()=>nav("/10")}>Open the next gate <ArrowRight size={16}/></button></motion.div>}</AnimatePresence></div>
  <FriendshipMiniGame type="mole"/><Nav prev={8}/></section>;
 }
 
